@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кайсар — о себе</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, curious, honest — a student at the start of the road
+   IDEA: a game level map — the page is a player's route from university to the first job
+   PICTURE: pixel-style map with checkpoints: AITU → own projects → "you are here" → internship → AI Product Engineer
+   COLOUR and TYPE: warm charcoal ground, tomato red accent, ice blue support; Pixelify Sans for names, Manrope for text
+   LAYOUT: top bar with language switch, map band full width, then cards in a responsive grid, footer with links */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f6f1ea,#16110f);
+  --panel:light-dark(#fffaf3,#211916);
+  --ink:light-dark(#1d1512,#f4ece4);
+  --soft:light-dark(#6b5d55,#b9aaa0);
+  --line:light-dark(#e6dbcf,#3a2c26);
+  --red:#ff4d2e;--ice:light-dark(#2a7fc4,#7cc6ff);--map:light-dark(#efe5d8,#1d1613)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-block:18px}
+.logo{font:700 20px 'Pixelify Sans',monospace;text-decoration:none}
+.logo b{color:var(--red)}
+.langs{display:flex;gap:6px}
+.langs button{font:600 14px Manrope,sans-serif;min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.langs button:focus-visible,.btn:focus-visible{outline:3px solid var(--ice);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:center;padding-block:clamp(16px,4vw,48px)}
+h1{font:700 clamp(40px,6vw,64px)/1.05 'Pixelify Sans',monospace;margin:0 0 14px;text-wrap:balance}
+.lead{font-size:18px;color:var(--soft);max-width:34ch;margin:0 0 22px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.tag{padding:6px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-size:14px;font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;font-weight:800;text-decoration:none;background:var(--red);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.fig{position:relative;aspect-ratio:7/5;border-radius:20px;background:var(--map);border:1px solid var(--line);overflow:hidden}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font-family:'Pixelify Sans',monospace;fill:var(--ink)}
+.dash{stroke-dasharray:6 8;animation:walk 1.6s linear infinite}
+.pulse{animation:pulse 1.8s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes walk{to{stroke-dashoffset:-28}}
+@keyframes pulse{50%{transform:scale(1.25);opacity:.6}}
+@media(prefers-reduced-motion:reduce){.dash,.pulse{animation:none}}
+section{padding-block:clamp(28px,4vw,56px)}
+h2{font:700 clamp(28px,3.4vw,36px)/1.1 'Pixelify Sans',monospace;margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0;color:var(--soft)}
+.ico{width:40px;height:40px;margin-bottom:12px;color:var(--red)}
+.proj{display:flex;flex-direction:column;gap:10px;text-decoration:none;transition:transform .2s}
+.proj:hover{transform:translateY(-3px);border-color:var(--red)}
+.proj .meta{font-size:13px;color:var(--ice);font-weight:600}
+.proj .go{margin-top:auto;font-weight:800;color:var(--red)}
+.learn{display:grid;gap:10px;padding:0;margin:0;list-style:none}
+.learn li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.learn li::before{content:'';width:14px;height:14px;margin-top:6px;background:var(--ice);border-radius:3px}
+.how{background:var(--ink);color:var(--bg);border-radius:20px;padding:clamp(22px,4vw,40px)}
+.how h2{color:var(--bg)}
+.how ol{margin:0;padding-inline-start:20px;display:grid;gap:8px}
+.how p{opacity:.8;margin:16px 0 0}
+footer{padding-block:32px;color:var(--soft);font-size:14px;border-top:1px solid var(--line);margin-top:24px}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.lead{max-width:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="#top">kaisar<b>.</b>dev</a>
+    <div class="langs" role="group" aria-label="Language">
+      <button data-lang="ru" aria-pressed="true">RU</button>
+      <button data-lang="kk" aria-pressed="false">KZ</button>
+      <button data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <div class="hero" id="top">
+    <div>
+      <h1 data-i="name">Привет, я Кайсар</h1>
+      <p class="lead" data-i="lead">Студент 2 курса Astana IT University. Учусь разработке в вузе и сам, а теперь хочу поработать в настоящей команде.</p>
+      <div class="tags">
+        <span class="tag">AITU · 2</span>
+        <span class="tag">HTML / CSS</span>
+        <span class="tag">Git & GitHub</span>
+        <span class="tag">Claude Code</span>
+      </div>
+      <div class="btns">
+        <a class="btn" href="https://github.com/kaisarars" target="_blank" rel="noopener">GitHub →</a>
+        <a class="btn ghost" href="#projects" data-i="toProjects">Мои проекты</a>
+      </div>
+    </div>
+
+    <div class="fig" aria-label="Карта пути">
+      <svg viewBox="0 0 700 500" role="img">
+        <defs>
+          <pattern id="px" width="20" height="20" patternUnits="userSpaceOnUse">
+            <rect width="20" height="20" fill="none"/>
+            <rect x="9" y="9" width="2" height="2" fill="currentColor" opacity=".12"/>
+          </pattern>
+          <g id="tree"><rect x="-3" y="10" width="6" height="12" fill="#7a4b33"/><rect x="-14" y="-10" width="28" height="22" fill="#4f8f5a"/><rect x="-9" y="-20" width="18" height="12" fill="#5fa86b"/></g>
+        </defs>
+        <rect width="700" height="500" fill="url(#px)" style="color:var(--ink)"/>
+        <!-- water -->
+        <path d="M0 420 Q120 390 220 430 T460 430 T700 410 V500 H0Z" fill="var(--ice)" opacity=".25"/>
+        <!-- trees -->
+        <use href="#tree" x="80" y="120"/><use href="#tree" x="120" y="150"/><use href="#tree" x="600" y="330"/>
+        <use href="#tree" x="380" y="80"/><use href="#tree" x="640" y="290"/><use href="#tree" x="250" y="360"/>
+        <!-- route -->
+        <path d="M80 380 C160 380 160 260 240 260 S330 170 400 200 S520 300 560 220 S600 110 630 90" fill="none" stroke="var(--line)" stroke-width="18" stroke-linecap="round"/>
+        <path class="dash" d="M80 380 C160 380 160 260 240 260 S330 170 400 200" fill="none" stroke="var(--red)" stroke-width="6" stroke-linecap="round"/>
+        <path d="M400 200 S520 300 560 220 S600 110 630 90" fill="none" stroke="var(--soft)" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"/>
+        <!-- checkpoints -->
+        <g>
+          <rect x="62" y="362" width="36" height="36" rx="6" fill="var(--red)"/>
+          <rect x="72" y="372" width="16" height="16" fill="#fff"/>
+          <text x="80" y="425" text-anchor="middle" font-size="20" data-s="m1">AITU</text>
+        </g>
+        <g>
+          <rect x="222" y="242" width="36" height="36" rx="6" fill="var(--red)"/>
+          <path d="M231 260 l6 6 l12 -12" stroke="#fff" stroke-width="4" fill="none"/>
+          <text x="240" y="305" text-anchor="middle" font-size="20" data-s="m2">Проекты</text>
+        </g>
+        <g>
+          <circle class="pulse" cx="400" cy="200" r="26" fill="var(--red)" opacity=".3"/>
+          <circle cx="400" cy="200" r="16" fill="var(--red)"/>
+          <rect x="350" y="128" width="100" height="34" rx="8" fill="var(--ink)"/>
+          <text x="400" y="151" text-anchor="middle" font-size="17" style="fill:var(--bg)" data-s="m3">я здесь</text>
+        </g>
+        <g>
+          <rect x="542" y="202" width="36" height="36" rx="6" fill="var(--panel)" stroke="var(--ice)" stroke-width="3"/>
+          <text x="560" y="227" text-anchor="middle" font-size="20" style="fill:var(--ice)">?</text>
+          <text x="560" y="268" text-anchor="middle" font-size="20" data-s="m4">Стажировка</text>
+        </g>
+        <g>
+          <path d="M630 40 l22 22 l-22 22 l-22 -22z" fill="var(--ice)"/>
+          <path d="M630 52 l10 10 l-10 10 l-10 -10z" fill="#fff"/>
+          <text x="600" y="115" text-anchor="end" font-size="18" data-s="m5">AI Product Engineer</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<section class="wrap" id="about">
+  <h2 data-i="aboutT">Обо мне</h2>
+  <div class="grid">
+    <div class="card">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-5 9 5-9 5-9-5z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/></svg>
+      <h3 data-i="c1t">Учёба</h3>
+      <p data-i="c1p">2 курс Astana IT University. Параллельно с вузом учусь сам: разбираю чужой код и делаю свои проекты.</p>
+    </div>
+    <div class="card">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14"/></svg>
+      <h3 data-i="c2t">Разработка</h3>
+      <p data-i="c2p">Больше всего меня увлекает разработка: интересно, как идея превращается в работающий продукт.</p>
+    </div>
+    <div class="card">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3M15 12h.01M18 13h.01"/></svg>
+      <h3 data-i="c3t">Игры</h3>
+      <p data-i="c3p">Иногда играю в игры. Заодно замечаю, как они устроены: интерфейс, прогресс, мелкие детали.</p>
+    </div>
+    <div class="card">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+      <h3 data-i="c4t">Цель</h3>
+      <p data-i="c4p">Поработать в компании, набраться реального опыта и научиться делать продукты вместе с командой.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="projects">
+  <h2 data-i="projT">Проекты</h2>
+  <div class="grid">
+    <a class="card proj" href="https://github.com/kaisarars/NovaDent-Stomalotogy-Company" target="_blank" rel="noopener">
+      <span class="meta">HTML · 2026</span>
+      <h3>NovaDent</h3>
+      <p data-i="p1">Сайт для стоматологической клиники: страницы с услугами и информацией для пациентов.</p>
+      <span class="go">GitHub →</span>
+    </a>
+    <a class="card proj" href="https://github.com/kaisarars/PC-club-concept" target="_blank" rel="noopener">
+      <span class="meta">HTML · 2026</span>
+      <h3>PC Club Concept</h3>
+      <p data-i="p2">Концепт сайта компьютерного клуба — тема, которая мне близка как игроку.</p>
+      <span class="go">GitHub →</span>
+    </a>
+    <a class="card proj" href="https://github.com/kaisarars/kaisarars.github.io" target="_blank" rel="noopener">
+      <span class="meta">HTML · GitHub Pages</span>
+      <h3>kaisarars.github.io</h3>
+      <p data-i="p3">Мой личный сайт на GitHub Pages — первый опыт публикации проекта в интернет.</p>
+      <span class="go">GitHub →</span>
+    </a>
+  </div>
+</section>
+
+<section class="wrap" id="learn">
+  <h2 data-i="learnT">Чему хочу научиться</h2>
+  <ul class="learn">
+    <li data-i="l1">Разрабатывать на Next.js и выкладывать проекты на Vercel</li>
+    <li data-i="l2">Работать с базой данных и авторизацией (Firebase) и с оплатами (Stripe)</li>
+    <li data-i="l3">Работать в команде по-настоящему: ветки, pull request, code review</li>
+    <li data-i="l4">Уверенно использовать AI-инструменты — Claude Code и Codex — и проверять то, что они пишут</li>
+    <li data-i="l5">Доводить свои функции до продакшена и видеть, как ими пользуются люди</li>
+  </ul>
+</section>
+
+<section class="wrap">
+  <div class="how">
+    <h2 data-i="howT">Как сделана эта страница</h2>
+    <ol>
+      <li data-i="h1">Рассказал AI-ассистенту Claude о себе и дал ссылку на свой GitHub.</li>
+      <li data-i="h2">Claude предложил идею — страница как карта уровня в игре — и написал код.</li>
+      <li data-i="h3">Я проверил текст, поправил детали и выложил страницу на GitHub.</li>
+    </ol>
+    <p data-i="h4">Один HTML-файл без фреймворков, адаптивный, с переключением языков RU / KZ / EN.</p>
+  </div>
+</section>
+
+<footer class="wrap">
+  <span data-i="foot">Кайсар · Астана · 2026</span> · <a href="https://github.com/kaisarars" target="_blank" rel="noopener">github.com/kaisarars</a>
+</footer>
+
+<script>
+{
+  const T = {
+    kk: {
+      name:'Сәлем, мен Қайсармын',
+      lead:'Astana IT University-дің 2-курс студентімін. Университетте және өз бетімше бағдарламалауды үйреніп жүрмін, енді нағыз командада жұмыс істегім келеді.',
+      toProjects:'Жобаларым', m2:'Жобалар', m3:'мен осындамын', m4:'Тағылымдама',
+      aboutT:'Мен туралы',
+      c1t:'Оқу', c1p:'Astana IT University, 2-курс. Университетпен қатар өз бетімше де оқимын: басқалардың кодын талдап, өз жобаларымды жасаймын.',
+      c2t:'Әзірлеу', c2p:'Мені ең қызықтыратыны — әзірлеу: идеяның жұмыс істейтін өнімге қалай айналатыны.',
+      c3t:'Ойындар', c3p:'Кейде ойын ойнаймын. Сонымен бірге олардың қалай жасалғанына назар аударамын: интерфейс, прогресс, ұсақ детальдар.',
+      c4t:'Мақсат', c4p:'Компанияда жұмыс істеп, нақты тәжірибе жинап, команданың ішінде өнім жасауды үйрену.',
+      projT:'Жобалар',
+      p1:'Стоматологиялық клиникаға арналған сайт: қызметтер мен пациенттерге арналған ақпарат беттері.',
+      p2:'Компьютерлік клуб сайтының концепті — ойыншы ретінде маған жақын тақырып.',
+      p3:'GitHub Pages-тегі жеке сайтым — жобаны интернетке жариялаудың алғашқы тәжірибесі.',
+      learnT:'Нені үйренгім келеді',
+      l1:'Next.js-те әзірлеп, жобаларды Vercel-ге шығару',
+      l2:'Дерекқормен және авторизациямен (Firebase), төлемдермен (Stripe) жұмыс істеу',
+      l3:'Командада нағыз жұмыс: бұтақтар, pull request, code review',
+      l4:'AI құралдарын — Claude Code пен Codex-ті — сенімді қолданып, олар жазған кодты тексеру',
+      l5:'Өз функцияларымды продакшенге дейін жеткізіп, адамдардың оларды қалай қолданатынын көру',
+      howT:'Бұл бет қалай жасалды',
+      h1:'Claude AI-көмекшісіне өзім туралы айтып, GitHub сілтемемді бердім.',
+      h2:'Claude идея ұсынды — ойындағы деңгей картасы сияқты бет — және кодты жазды.',
+      h3:'Мәтінді тексеріп, детальдарды түзетіп, бетті GitHub-қа жарияладым.',
+      h4:'Фреймворксыз бір HTML-файл, бейімделгіш, RU / KZ / EN тілдерін ауыстыруға болады.',
+      foot:'Қайсар · Астана · 2026'
+    },
+    en: {
+      name:"Hi, I'm Kaisar",
+      lead:"2nd-year student at Astana IT University. I'm learning development at university and on my own — now I want to work in a real team.",
+      toProjects:'My projects', m2:'Projects', m3:"I'm here", m4:'Internship',
+      aboutT:'About me',
+      c1t:'Studies', c1p:"2nd year at Astana IT University. Alongside classes I learn on my own: reading other people's code and building my own projects.",
+      c2t:'Development', c2p:'What excites me most is development: how an idea turns into a working product.',
+      c3t:'Games', c3p:'I play games sometimes — and notice how they are built: the interface, the progression, the small details.',
+      c4t:'Goal', c4p:'To work at a company, gain real experience and learn to build products together with a team.',
+      projT:'Projects',
+      p1:'A website for a dental clinic: pages with services and information for patients.',
+      p2:'A concept website for a computer club — a topic close to me as a gamer.',
+      p3:'My personal site on GitHub Pages — my first experience publishing a project online.',
+      learnT:'What I want to learn',
+      l1:'Build with Next.js and ship projects to Vercel',
+      l2:'Work with a database and auth (Firebase) and with payments (Stripe)',
+      l3:'Real teamwork: branches, pull requests, code review',
+      l4:'Use AI tools — Claude Code and Codex — with confidence, and check what they write',
+      l5:'Ship my own features to production and see people use them',
+      howT:'How this page was made',
+      h1:'I told the AI assistant Claude about myself and shared my GitHub link.',
+      h2:'Claude suggested the idea — a page like a game level map — and wrote the code.',
+      h3:'I reviewed the text, fixed the details and published the page on GitHub.',
+      h4:'One HTML file, no frameworks, responsive, with RU / KZ / EN language switching.',
+      foot:'Kaisar · Astana · 2026'
+    }
+  };
+  const ru = {};
+  document.querySelectorAll('[data-i],[data-s]').forEach(el => { const k = el.dataset.i || el.dataset.s; ru[k] = el.textContent; });
+  T.ru = ru;
+  const titles = { ru:'Кайсар — о себе', kk:'Қайсар — мен туралы', en:'Kaisar — about me' };
+  const set = lang => {
+    const d = T[lang] || ru;
+    document.querySelectorAll('[data-i],[data-s]').forEach(el => { const k = el.dataset.i || el.dataset.s; if (d[k]) el.textContent = d[k]; else if (ru[k]) el.textContent = ru[k]; });
+    document.documentElement.lang = lang;
+    document.title = titles[lang];
+    document.querySelectorAll('.langs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+    try { localStorage.setItem('lang', lang); } catch (e) {}
+  };
+  document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => set(b.dataset.lang)));
+  let saved = 'ru';
+  try { saved = localStorage.getItem('lang') || 'ru'; } catch (e) {}
+  if (saved !== 'ru') set(saved);
+}
+</script>
+</body>
+</html>
